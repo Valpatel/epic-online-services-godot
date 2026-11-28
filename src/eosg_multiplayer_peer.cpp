@@ -498,7 +498,7 @@ int32_t EOSGMultiplayerPeer::_get_available_packet_count() const {
 }
 
 int32_t EOSGMultiplayerPeer::_get_max_packet_size() const {
-    return EOS_P2P_MAX_PACKET_SIZE;
+    return EOS_P2P_MAX_PACKET_SIZE - PACKET_HEADER_SIZE;
 }
 
 int32_t EOSGMultiplayerPeer::_get_packet_channel() const {
@@ -690,7 +690,7 @@ String EOSGMultiplayerPeer::get_local_user_id() {
 }
 
 Error EOSGMultiplayerPeer::_broadcast(const EOSGPacket &packet, int exclude) {
-    ERR_FAIL_COND_V_MSG(packet.packet_size() > _get_max_packet_size(), ERR_OUT_OF_MEMORY, "Failed to send packet. Packet exceeds max size limits.");
+    ERR_FAIL_COND_V_MSG(packet.packet_size() > EOS_P2P_MAX_PACKET_SIZE, ERR_OUT_OF_MEMORY, "Failed to send packet. Packet exceeds max size limits.");
 
     EOS_P2P_SendPacketOptions options;
     options.ApiVersion = EOS_P2P_SENDPACKET_API_LATEST;
@@ -720,7 +720,7 @@ Error EOSGMultiplayerPeer::_broadcast(const EOSGPacket &packet, int exclude) {
 }
 
 Error EOSGMultiplayerPeer::_send_to(const EOS_ProductUserId &remote_peer, const EOSGPacket &packet) {
-    ERR_FAIL_COND_V_MSG(packet.packet_size() > _get_max_packet_size(), ERR_OUT_OF_MEMORY, "Failed to send packet. Packet exceeds max size limits.");
+    ERR_FAIL_COND_V_MSG(packet.packet_size() > EOS_P2P_MAX_PACKET_SIZE, ERR_OUT_OF_MEMORY, "Failed to send packet. Packet exceeds max size limits.");
 
     EOS_P2P_SendPacketOptions options;
     options.ApiVersion = EOS_P2P_SENDPACKET_API_LATEST;
